@@ -1,0 +1,380 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Maintenance {
+  id        Int      @id @default(autoincrement())
+  numOdt    String?
+  fecha     DateTime
+  anio      Int
+  mes       Int
+  mesNombre String
+  actividad String
+  cedis     String
+  placa     String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([anio])
+  @@index([fecha])
+  @@index([placa])
+  @@index([cedis])
+  @@unique([numOdt, fecha, placa])
+}
+
+model Installation {
+  id         Int      @id @default(autoincrement())
+  numOdt     String   @unique
+  fecha      DateTime
+
+  anio       Int
+  mes        Int
+  mesNombre  String
+  actividad  String
+  cedis      String
+  placa      String
+
+  periodo    String?
+  ticket     String?
+  factura    String?
+  tipo       String?
+  hojaOrigen String?
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([anio])
+  @@index([fecha])
+  @@index([cedis])
+  @@index([placa])
+  @@index([actividad])
+}
+
+model Technician {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  phone     String?
+  specialty String?
+  baseCedis String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Cedis {
+  id           Int      @id @default(autoincrement())
+  name         String   @unique
+  municipality String?
+  state        String?
+  address      String?
+  latitude     Float?
+  longitude    Float?
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Vehicle {
+  id        Int      @id @default(autoincrement())
+  name      String
+  plate     String?  @unique
+  type      String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Planning {
+  id            Int       @id @default(autoincrement())
+
+  numOds        String?   @map("numOdt")
+  actividad     String?
+  cedis         String?
+  ciudad        String?
+  estado        String?
+
+  fechaPlaneada DateTime?
+  semana        String?
+  prioridad     String?
+
+  responsable   String?
+  apoyo         String?
+  vehiculo      String?
+
+  materiales    String?
+  documentos    String?
+  status        String    @default("PENDIENTE")
+
+  observaciones String?
+  hojaOrigen    String?
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([status])
+  @@index([semana])
+  @@index([cedis])
+}
+
+model OdtConcentrate {
+  id             Int      @id @default(autoincrement())
+  numOds         String   @unique
+  ticket         String?
+  fecha          DateTime?
+  cedisNombre    String?
+  estatus        String?
+  viaticos       Float    @default(0)
+  servicioTotal  Float    @default(0)
+  equipoTotal    Float    @default(0)
+  subtotal       Float    @default(0)
+  factura        String?
+  facturado      Boolean  @default(false)
+  fechaFactura   DateTime?
+  observaciones  String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  lines          OdtConcentrateLine[]
+
+  @@index([ticket])
+  @@index([fecha])
+  @@index([cedisNombre])
+  @@index([estatus])
+}
+
+model OdtConcentrateLine {
+  id             Int      @id @default(autoincrement())
+  odtId          Int
+  odt            OdtConcentrate @relation(fields: [odtId], references: [id], onDelete: Cascade)
+
+  ticket         String?
+  fecha          DateTime?
+  servicioNombre String?
+  cedisNombre    String?
+  placa          String?
+  estatus        String?
+  viaticos       Float    @default(0)
+  servicioTotal  Float    @default(0)
+  equipoTotal    Float    @default(0)
+  subtotal       Float    @default(0)
+  observaciones  String?
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  equipmentLines OdtEquipmentLine[]
+
+  @@index([placa])
+  @@index([servicioNombre])
+}
+
+model OdtEquipmentLine {
+  id            Int      @id @default(autoincrement())
+  lineId        Int
+  line          OdtConcentrateLine @relation(fields: [lineId], references: [id], onDelete: Cascade)
+
+  equipmentName String
+  quantity      Float    @default(0)
+  unitPrice     Float    @default(0)
+  total         Float    @default(0)
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([equipmentName])
+}
+
+model Viatico {
+  id            Int        @id @default(autoincrement())
+  consecutivo   Int?
+  otId          Int
+  medioPagoId   Int
+  ticket        String?
+  fecha         DateTime
+  alimentos     Float      @default(0)
+  transporte    Float      @default(0)
+  gasolina      Float      @default(0)
+  casetas       Float      @default(0)
+  hospedaje     Float      @default(0)
+  aditiva       Float      @default(0)
+  solicitante   String?
+  justificacion String?
+  total         Float      @default(0)
+
+  ot            OtCatalogo @relation(fields: [otId], references: [id])
+  medioPago     MedioPago  @relation(fields: [medioPagoId], references: [id])
+
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@index([otId])
+  @@index([medioPagoId])
+  @@index([fecha])
+}
+
+model OtCatalogo {
+  id        Int       @id @default(autoincrement())
+  ot        String    @unique
+  cliente   String?
+  proyecto  String
+  activo    Boolean   @default(true)
+  viaticos  Viatico[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model MedioPago {
+  id        Int       @id @default(autoincrement())
+  nombre    String    @unique
+  activo    Boolean   @default(true)
+  viaticos  Viatico[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model CarrierUnit {
+  id              Int                 @id @default(autoincrement())
+  idUnidad        String              @unique
+  cliente         String?
+  region          String?
+  ot              String?
+  placa           String?
+  cedisName       String?
+  regionResolved  Boolean             @default(false)
+  credentials     CarrierCredential[]
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  @@index([cliente])
+  @@index([region])
+  @@index([ot])
+  @@index([placa])
+  @@index([cedisName])
+}
+
+model CarrierCredential {
+  id              Int         @id @default(autoincrement())
+  unitId          Int
+  unit            CarrierUnit @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  provider        String
+  identifierType  String
+  identifierValue String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@unique([unitId, provider])
+  @@index([provider])
+  @@index([identifierValue])
+}
+
+model ServiceRate {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  price     Float    @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model EquipmentRate {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  price     Float    @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CedisRate {
+  id        Int      @id @default(autoincrement())
+  cedisName String   @unique
+  viaticos  Float    @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// tipo: "instalacion" | "monitoreo"
+model ValidationRecord {
+  id       Int      @id @default(autoincrement())
+  tipo     String
+  ot       String?
+  region   String?
+  unidad   String
+  fecha    DateTime
+  anio     Int
+  servicio String?
+  tecnico  String?
+  ticket   String?
+
+  items          ValidationChecklistItem[]
+  inventoryItems ValidationInventoryItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tipo])
+  @@index([unidad])
+  @@index([anio])
+  @@index([tecnico])
+  @@index([ticket])
+  @@index([fecha])
+}
+
+// equipo: clave normalizada (ej. "GRABADOR", "CAMARA_1")
+// cantidad: unidades físicas usadas en la instalación/servicio
+model ValidationInventoryItem {
+  id        Int              @id @default(autoincrement())
+  recordId  Int
+  record    ValidationRecord @relation(fields: [recordId], references: [id], onDelete: Cascade)
+  equipo    String
+  cantidad  Int              @default(0)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  @@unique([recordId, equipo])
+  @@index([recordId])
+  @@index([equipo])
+}
+
+// campo: clave normalizada del ítem de checklist (ej. "GRABADOR", "TX_PLATAFORMA")
+model ValidationChecklistItem {
+  id       Int              @id @default(autoincrement())
+  recordId Int
+  record   ValidationRecord @relation(fields: [recordId], references: [id], onDelete: Cascade)
+  campo    String
+  valor    Boolean          @default(false)
+
+  @@unique([recordId, campo])
+  @@index([recordId])
+}
+
+// ── Usuarios (allowlist para Azure SSO; sin contraseñas locales) ─────────────
+
+model User {
+  id     Int     @id @default(autoincrement())
+  email  String  @unique
+  name   String
+  role   String  @default("operador")
+  active Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([active])
+}
+
+// ── Configuración de autenticación (SSO Entra; editable sin redeploy) ────────
+
+model AuthSetting {
+  key   String @id
+  value String
+
+  updatedAt DateTime @updatedAt
+}

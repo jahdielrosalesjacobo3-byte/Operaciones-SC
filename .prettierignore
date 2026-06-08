@@ -1,0 +1,9 @@
+.next
+dist
+coverage
+node_modules
+src/legacy
+tools
+backups
+preview-data
+package-lock.json

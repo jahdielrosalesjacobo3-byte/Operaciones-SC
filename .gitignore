@@ -1,0 +1,81 @@
+node_modules/
+.next/
+dist/
+coverage/
+.mcp.json
+*.log
+*.bak
+*.tmp
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.db.backup*
+*.pen
+*.pyc
+*.xlsx
+
+# Public documentation policy
+# Keep only the project README tracked. Internal docs, memory notes,
+# agent playbooks, and handoff files are local workspace knowledge.
+*.md
+*.mdx
+!/README.md
+docs/
+design-system/
+scripts/memory/
+tools/agents/README.md
+
+# Local env files / API keys / credentials
+.env*
+*.key
+*.pem
+*.p8
+*.p12
+*.crt
+*.cer
+*credentials*.json
+*credential*.json
+*service-account*.json
+*token*.json
+*secrets*.json
+*secret*.json
+
+# Local developer environment
+.vscode/
+.idea/
+.cursor/
+.windsurf/
+.devcontainer/
+.nvmrc
+.npmrc
+.pnpmrc
+.yarnrc*
+
+# SQLite / local data
+prisma/*.db
+prisma/*.db.backup*
+prisma/*.db-journal
+prisma/backups/
+backups/
+data/backups/
+.preview/
+preview-data/
+
+# Local runtime / generated artifacts
+reports/
+src/legacy/data/
+
+# Local databases and generated data snapshots
+prisma/production.db
+data/
+
+# Local Claude / agent / memory state
+.claude/
+.agents/
+.codex/
+.impeccable/
+# Solo la copia de skills dentro de .github; .github/workflows sí se versiona.
+.github/skills/
+tools/cloudflared/
+tools/ngrok/

@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #4F46E5;
+  --color-brand-secondary: #6366F1;
+  --color-brand-cta: #10B981;
+  --color-brand-bg: #EBF0F7;
+  --color-brand-text: #0F172A;
+
+  --font-family-heading: "Fira Code", monospace;
+  --font-family-body: "Fira Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --background: #EBF0F7;
+  --foreground: #0F172A;
+
+  /* Elevation system */
+  --shadow-xs:        0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-card:      0 4px 16px 0 rgb(0 0 0 / 0.09), 0 1px 4px 0 rgb(0 0 0 / 0.05), 0 0 0 1px rgb(0 0 0 / 0.05);
+  --shadow-lift:      0 8px 28px 0 rgb(0 0 0 / 0.13), 0 2px 8px 0 rgb(0 0 0 / 0.07), 0 0 0 1px rgb(0 0 0 / 0.05);
+  --shadow-glow-soft: 0 0 0 3px rgb(79 70 229 / 0.14);
+
+  /* Surface tokens */
+  --surface-canvas:   #EBF0F7;
+  --surface-card:     #FFFFFF;
+
+  /* ─── Semantic design tokens (BiS 2026) ──────────────────────────────────── */
+  /* Reference: docs/DESIGN_FOUNDATIONS.md                                      */
+  /* These are CSS-only variables. They do NOT generate Tailwind utility classes.*/
+  /* Use the mapped Tailwind class listed in DESIGN_FOUNDATIONS.md §13.         */
+
+  /* Base */
+  --color-bg-page:           #EBF0F7;
+  --color-bg-shell:          #0A0F1E;
+  --color-surface:           #FFFFFF;
+  --color-surface-muted:     #F8FAFC;
+  --color-surface-elevated:  #FFFFFF;
+  --color-border-subtle:     #E2E8F0;
+  --color-border-default:    #E5E7EB;
+  --color-border-strong:     #CBD5E1;
+  --color-text-primary:      #0F172A;
+  --color-text-secondary:    #374151;
+  --color-text-muted:        #6B7280;
+  --color-text-placeholder:  #D1D5DB;
+  --color-text-caption:      #94A3B8;
+  --color-text-inverse:      #FFFFFF;
+
+  /* Action */
+  --color-action-primary:        #4F46E5;
+  --color-action-primary-hover:  #6366F1;
+  --color-action-secondary:      #6366F1;
+  --color-action-soft:           rgb(79 70 229 / 0.08);
+  --color-action-focus-ring:     rgb(79 70 229 / 0.14);
+
+  /* Status — success (emerald) */
+  --color-status-success-bg:     #ECFDF5;
+  --color-status-success-text:   #047857;
+  --color-status-success-border: #A7F3D0;
+
+  /* Status — warning (amber) */
+  --color-status-warning-bg:     #FFFBEB;
+  --color-status-warning-text:   #B45309;
+  --color-status-warning-border: #FDE68A;
+
+  /* Status — danger (red) */
+  --color-status-danger-bg:      #FEF2F2;
+  --color-status-danger-text:    #B91C1C;
+  --color-status-danger-border:  #FECACA;
+
+  /* Status — info (blue) */
+  --color-status-info-bg:        #EFF6FF;
+  --color-status-info-text:      #1D4ED8;
+  --color-status-info-border:    #BFDBFE;
+
+  /* Status — neutral (gray) */
+  --color-status-neutral-bg:     #F3F4F6;
+  --color-status-neutral-text:   #6B7280;
+  --color-status-neutral-border: #E5E7EB;
+
+  /* Domain — servicios */
+  --color-service-instalacion-bg:     #EFF6FF;
+  --color-service-instalacion-text:   #1D4ED8;
+  --color-service-instalacion-border: #BFDBFE;
+  --color-service-correctivo-bg:      #FEF2F2;
+  --color-service-correctivo-text:    #B91C1C;
+  --color-service-correctivo-border:  #FECACA;
+  --color-service-preventivo-bg:      #F5F3FF;
+  --color-service-preventivo-text:    #6D28D9;
+  --color-service-preventivo-border:  #DDD6FE;
+
+  /* Domain — validation states */
+  --color-validation-completo-bg:      #ECFDF5;
+  --color-validation-completo-text:    #047857;
+  --color-validation-completo-border:  #A7F3D0;
+  --color-validation-incompleto-bg:    #FFFBEB;
+  --color-validation-incompleto-text:  #B45309;
+  --color-validation-incompleto-border:#FDE68A;
+
+  /* Domain — vehicle status */
+  --color-vehicle-active-bg:     #F0FDF4;
+  --color-vehicle-active-text:   #15803D;
+  --color-vehicle-active-border: #BBF7D0;
+  --color-vehicle-inactive-bg:   #F3F4F6;
+  --color-vehicle-inactive-text: #6B7280;
+  --color-vehicle-inactive-border:#E5E7EB;
+
+  /* Domain — legacy / historial-only */
+  --color-legacy-bg:     #FFFBEB;
+  --color-legacy-text:   #B45309;
+  --color-legacy-border: #FDE68A;
+
+  /* Domain — contextual badges */
+  --color-cedis-bg:     #EFF6FF;
+  --color-cedis-text:   #1D4ED8;
+  --color-cedis-border: #DBEAFE;
+  --color-region-bg:    #F5F3FF;
+  --color-region-text:  #6D28D9;
+  --color-region-border:#EDE9FE;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: "Fira Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* ─── Command block (zona de mando del dashboard) ───────────────────────────
+   Superficie sólida de tinta índigo (indigo-950), sin gradiente ni blur.
+   Única superficie drenched de la página: conecta el shell navy con el canvas
+   y carga las métricas protagonistas + señales "Requiere atención". */
+
+.command-block {
+  background: #1e1b4b;
+  border-bottom: 1px solid rgb(99 102 241 / 0.22);
+}
+
+/* ─── Cockpit section label ─────────────────────────────────────────────────── */
+
+.cockpit-label {
+  font-family: "Fira Code", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgb(100 116 139);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar        { width: 4px; height: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: rgb(203 213 225 / 0.6); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(148 163 184 / 0.75); }
+
+/* ─── Dialog ────────────────────────────────────────────────────────────────── */
+
+dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+
+dialog {
+  margin: auto;
+  padding: 0;
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+}
+
